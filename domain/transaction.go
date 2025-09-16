@@ -1,10 +1,7 @@
 package domain
 
-import "context"
-
-// Repository defines the methods required for domain account data access
-type Repository interface {
-	BeginTx(ctx context.Context) (Transaction, error)
-	OneAccountByID(ctx context.Context, id int64) (*Account, error)
-	// ... other methods ...
+// Transaction is an interface representing basic domain transaction operations: commit & rollback
+type Transaction interface {
+	Commit() error
+	Rollback() error
 }
