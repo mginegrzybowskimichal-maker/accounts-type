@@ -5,4 +5,5 @@ type Account struct {
 	ID       int64
 	ClientID *int64
 	// ... other fields ...
+	Type string
 }
